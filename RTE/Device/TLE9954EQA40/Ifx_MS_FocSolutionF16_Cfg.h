@@ -1,0 +1,125 @@
+/**
+ * @cond
+ ***********************************************************************************************************************
+ *
+ * Copyright (c) 2018, Infineon Technologies AG
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without modification,are permitted provided that the
+ * following conditions are met:
+ *
+ *   Redistributions of source code must retain the above copyright notice, this list of conditions and the  following
+ *   disclaimer.
+ *
+ *   Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the
+ *   following disclaimer in the documentation and/or other materials provided with the distribution.
+ *
+ *   Neither the name of the copyright holders nor the names of its contributors may be used to endorse or promote
+ *   products derived from this software without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+ * INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+ * DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE  FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+ * SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ * WHETHER IN CONTRACT, STRICT LIABILITY,OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT  OF THE
+ * USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ *
+ **********************************************************************************************************************/
+#ifndef IFX_MS_FOCSOLUTIONF16_CFG_H
+#define IFX_MS_FOCSOLUTIONF16_CFG_H
+
+/* XML Version 1.0.20 */
+#define IFX_MS_FOCSOLUTIONF16_CFG_XML_VERSION (10020)
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_ANGLE_ERROR_MIN (0x71C) /*decimal 1820*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_BASE_CURRENT_A (25.00000)
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_BASE_FLUX_WB (0.01)
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_BASE_INDUCTANCE_MH (0.33)
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_BASE_MECH_SPEED_RPM (0x1388) /*decimal 5000*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_BASE_MECH_TORQUE_NM (0.62)
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_BASE_POWER_W (0x145) /*decimal 325*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_BASE_RESISTANCE_OHM (0.52)
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_BASE_VOLTAGE_V (13.00000)
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_CLOSED_LOOP_RAMP_DOWN_RATE_Q30 (0x12711B) /*decimal 1208603*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_CLOSED_LOOP_RAMP_UP_RATE_Q30 (0x9388D) /*decimal 604301*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_CURRENT_LOOP_FACTOR (0x3) /*decimal 3*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_FREQUENCY_KHZ (0x10) /*decimal 16*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_INCLUDE_STARTANGLE_IDENT (0x0) /*decimal 0*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_INERTIA_BY_TS_Q (0x44FF) /*decimal 17663*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_INERTIA_BY_TS_Q_FORMAT (0xE) /*decimal 14*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_INIT_START_UP_CURRENT_Q15 (0x6147) /*decimal 24903*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_INVERSE_TORQUE_CONSTANT_Q15 (0x5AD8) /*decimal 23256*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_MAXIMUM_SPEED_Q15 (0x75C2) /*decimal 30146*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_MINIMUM_SPEED_Q15 (0x0) /*decimal 0*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_MIN_SPEED_THRESHOLD_Q15 (0x0) /*decimal 0*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_OPEN_LOOP_RAMP_DOWN_RATE_Q30 (0x12711B) /*decimal 1208603*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_OPEN_LOOP_RAMP_UP_RATE_Q30 (0x9388D) /*decimal 604301*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_POLE_PAIRS (0x3) /*decimal 3*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_Q_CURRENT_AT_TRANSITION_Q15 (0x51E) /*decimal 1310*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_SAMPLING_TIME_US (0xBB) /*decimal 187*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_SPEED_BAND_HALF_INV_Q (0x6400) /*decimal 25600*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_SPEED_BAND_HALF_INV_Q_FORMAT (0x7) /*decimal 7*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_SPEED_BAND_HALF_Q15 (0xA4) /*decimal 164*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_SPEED_PI_KAW_TS_Q (0x4B0A) /*decimal 19210*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_SPEED_PI_KAW_TS_Q_FORMAT (0xB) /*decimal 11*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_SPEED_PI_KI_TS_Q (0x62) /*decimal 98*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_SPEED_PI_KI_TS_Q_FORMAT (0xF) /*decimal 15*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_SPEED_PI_LIMIT_Q_FORMAT (0xF) /*decimal 15*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_SPEED_PI_OUT_LOW_LIMIT_Q (-26215)
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_SPEED_PI_OUT_UPP_LIMIT_Q (0x6666) /*decimal 26214*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_SPEED_PI_PROPGAIN_Q (0x4000) /*decimal 16384*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_SPEED_PI_PROPGAIN_Q_FORMAT (0xB) /*decimal 11*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_START_CURRENT_RAMP_UP_RATE_Q15 (0x4) /*decimal 4*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_TRANSITION_D_CURRENT_SCALING_Q14 (0x2000) /*decimal 8192*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_TRANSITION_MODE (0x1) /*decimal 1*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_TRANSITION_SPEED_DOWN_Q15 (0x141) /*decimal 321*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_TRANSITION_SPEED_UP_Q15 (0x288) /*decimal 648*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_TRANSITION_TIME_CYCLES (0x35) /*decimal 53*/
+
+#define IFX_MS_FOCSOLUTIONF16_CFG_VISCOUS_FRICTION_CONSTANT_Q15 (0x0) /*decimal 0*/
+
+#endif /* IFX_MS_FOCSOLUTIONF16_CFG_H */

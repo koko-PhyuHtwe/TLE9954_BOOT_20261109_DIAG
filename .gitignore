@@ -1,0 +1,27 @@
+# Keil 编译输出目录
+Objects/
+Listings/
+DebugConfig/
+RTE/_*/
+
+# 编译中间文件与产物
+*.o
+*.d
+*.crf
+*.dep
+*.lnp
+*.iex
+*.axf
+*.map
+*.lst
+*.hex
+*.bin
+*.build_log.htm
+
+# 构建/调试日志
+*.log
+JLinkLog.txt
+
+# Keil 用户界面布局与备份
+*.uvguix.*
+*.bak

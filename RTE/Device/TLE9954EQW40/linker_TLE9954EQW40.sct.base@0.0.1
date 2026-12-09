@@ -1,0 +1,161 @@
+#! armclang -E --target=arm-arm-none-eabi -mcpu=cortex-m23 -xc
+; command above MUST be in first line (no comment above!)
+;Note: Add '-mcmse' to first line if your software model is "Secure Mode".
+;      #! armclang -E --target=arm-arm-none-eabi -mcpu=cortex-m23 -xc -mcmse
+
+/**
+ * \file    linker.sct
+ * \version 0.2.0
+ *
+ * \brief   The script specifies the placement of code and data in the memory
+ *          regions. The bootrom and interrupt vector table are placed in Flash
+ *          regions. While Stack, Heap sections and syslib assembly function are
+ *          placed in RAM regions.
+ *
+ *******************************************************************************
+ * \copyright
+ * Copyright (C) Infineon Technologies AG
+ *
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ *
+ *    Redistributions of source code must retain the above copyright notice,
+ *    this list of conditions and the following disclaimer.
+ *
+ *    Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ *    Neither the name of the copyright holders nor the names of its
+ *    contributors may be used to endorse or promote products derived from
+ *    this software without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ * ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+ * LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER
+ * IN CONTRACT, STRICT LIABILITY,OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
+ * THE POSSIBILITY OF SUCH DAMAGE.
+ *
+ *******************************************************************************
+ * Changelog
+ *
+ * |Version|Changes|
+ * |-------|-------|
+ * |0.1.0  |Initial version|
+ * |0.2.0  |Renamed NVM/Flash attributes|
+ *
+ ******************************************************************************/
+
+#define __NVM_BASE   0x12000000
+#define __NVM_SIZE   0x00012000
+
+#define __DSRAM_BASE 0x18000000
+#define __DSRAM_SIZE 0x00001800
+
+/*--------------------- Stack / Heap Configuration ---------------------------
+ *----------------------------------------------------------------------------*/
+#define __STACK_SIZE 0x00000500
+#define __HEAP_SIZE  0x00000000
+
+/*
+;------------- <<< end of configuration section >>> ---------------------------
+*/
+
+
+/*----------------------------------------------------------------------------
+  User Stack & Heap boundary definition
+ *----------------------------------------------------------------------------*/
+#define __STACK_TOP  (__DSRAM_BASE + __DSRAM_SIZE) /* starts at end of RAM */
+#define __HEAP_BASE  (AlignExpr(+0, 8))            /* starts after RW_RAM section, 8 byte aligned */
+
+
+/*----------------------------------------------------------------------------
+  Region base & size definition
+ *----------------------------------------------------------------------------*/
+#define __RO_BASE    ( __NVM_BASE )
+#define __RO_SIZE    ( __NVM_SIZE )
+
+#define __RW_BASE    ( __DSRAM_BASE )
+#define __RW_SIZE    ( __DSRAM_SIZE - __STACK_SIZE - __HEAP_SIZE )
+
+
+/*----------------------------------------------------------------------------
+  Scatter Region definition
+ *----------------------------------------------------------------------------*/
+LR_NVM __RO_BASE __RO_SIZE
+{                       ; load region size_region
+
+  /* TLE9954EQW40 hardcodes the VT to beginning of flash. */
+  ER_NVM0_VECTAB __RO_BASE {
+   *.o (RESET, +First)
+  }
+
+  /* the user bootstrap loader (ubsl) data struct MUST be located at 0x120000c0 and it
+  MUST be populated with a few reasonable values to make the device/VP properly boot w/o hardfault. */
+  ER_NVM0_BOOTCFG 0x120000C0 FIXED {
+   *.o (BOOTROM_CFG)
+  }
+
+  /* load addr == exe addr => this is a so-called "root region", see ARM compiler reference guide.
+  */
+  ER_NVM +0 {
+   /* this takes care of all library sections that must be in a root region (see Arm Compiler Version 6.16 Reference Guide,
+   C6.8.2 Placement of Arm C library code, compiler_user_guide.pdf).
+   If no other linker options are specified (see e.g. Makefile, make recipes or the actual command line),
+   the default lib is the C standardlib. It comes with code which needs to be InRoot.
+   For details see Arm Compiler Version 6.16 Arm C and C++ Libraries and Floating-Point Support User Guide, libraries_user_guide.pdf.
+  */
+   *(InRoot$$Sections)
+   .ANY (+RO)
+   .ANY (+XO)
+  }
+
+/*
+ Home of the RAM IVT
+ Usage of 'RAM_VECTOR_TABLE'(see, ifx_sysint.c) in the application code will
+ allocate a valid ER_RAM_VECTORS section in RAM, else an empty section is allocated.
+ 'ENABLE_RAM_VECTOR_TABLE' must be defined in linker-misc controls settings or
+ directly in  this file.
+*/
+#if ENABLE_RAM_VECTOR_TABLE
+  ER_RAM_VECTORS __RW_BASE UNINIT
+  {
+    * (.bss.RESET_RAM, +FIRST)
+  }
+#else
+  ER_RAM_VECTORS __RW_BASE UNINIT EMPTY 0x00000000
+  {
+
+  }
+#endif
+
+  RW_EXEC +0
+  {
+    /* Functions in syslib assembly need to be executed from RAM to ensure
+     * zero wait states for correct timing.*/
+    ifx_syslib_mdk.o (+RO)
+  }
+
+  RW_RAM +0
+  {
+   .ANY (+RW +ZI)
+  }
+
+#if __HEAP_SIZE > 0
+  ARM_LIB_HEAP  __HEAP_BASE EMPTY  __HEAP_SIZE  {   ; Reserve empty region for heap
+  }
+#endif
+
+  ARM_LIB_STACK __STACK_TOP EMPTY -__STACK_SIZE {   ; Reserve empty region for stack
+  }
+
+}

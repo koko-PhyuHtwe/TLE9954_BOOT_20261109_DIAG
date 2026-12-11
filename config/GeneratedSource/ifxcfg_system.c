@@ -74,8 +74,14 @@ ifx_fsu_startup_res_t init_ifxcfg_fsu(void)
      */
     if(IFX_FSU_STARTUP_ALREADY_DONE == res)
     {
-       ifx_fsu_error_status_clr_all(FSU);
-       ifx_fsu_fail_safe_status_clr_all(FSU);
+        ifx_fsu_error_status_clr_all(FSU);
+        __DSB();
+
+        /* Confirm that the fault flags cleared before requesting output release. */
+        if (FSU->STS.reg == 0UL)
+        {
+            ifx_fsu_fail_safe_status_clr_all(FSU);
+        }
     }
     #endif
 
